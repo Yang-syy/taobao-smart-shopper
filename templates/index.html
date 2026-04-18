@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛒 淘宝智能购物助手</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛒 淘宝智能购物助手</h1>
+            <p class="subtitle">输入商品名称，自动帮你找到性价比最高的产品</p>
+        </header>
+
+        <main>
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="例如：iPhone 15 手机壳"
+                    autocomplete="off"
+                >
+                <button id="searchBtn" onclick="performSearch()">
+                    🔍 搜索
+                </button>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>搜索中，请稍候...</p>
+            </div>
+
+            <div id="results" class="results hidden">
+                <h2 id="resultsTitle"></h2>
+                <div id="resultsContent"></div>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+        </main>
+
+        <footer>
+            <p>Powered by AI + Playwright | 
+            <a href="https://github.com/Yang-syy/taobao-smart-shopper" target="_blank">
+                View on GitHub
+            </a></p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,70 +1,85 @@
-# 🛒 Taobao Smart Shopper
+# 🛒 淘宝智能购物助手
 
 AI-powered Taobao shopping assistant - finds the best value products based on price, reviews, and sales volume.
 
-## Features
+## 🚀 Quick Start with GitHub Codespaces
 
-- 🔍 Smart product search on Taobao
-- 📊 Analyzes price, review count, and sales volume
-- 🏆 Ranks products by value score
-- 📱 Telegram Bot interface - search from anywhere
+**One-click deployment:**
 
-## Quick Start
+1. Click the **Code** button on this repository
+2. Go to **Codespaces** tab
+3. Click **Create codespace on main**
+4. Wait for setup to complete (~2-3 minutes)
+5. The web app will automatically open!
 
-### 1. Install Dependencies
+**Manual start:**
+```bash
+python app.py
+```
+
+Then open **http://localhost:5000** in your browser.
+
+## 📱 Features
+
+- 🔍 **Smart Search** - Input any product name, get AI-ranked results
+- 📊 **Value Analysis** - Analyzes price, sales volume, and reviews
+- 🏆 **Top 3 Recommendations** - Returns the best value products
+- 🌐 **Beautiful Web Interface** - Works on desktop and mobile
+
+## 💡 How It Works
+
+The app uses Playwright (browser automation) to:
+1. Search Taobao for your product
+2. Extract product data (price, sales, reviews)
+3. Calculate a **Value Score** = `(sales × 0.4 + reviews × 0.3) / price`
+4. Return the top 3 best value products with direct links
+
+## 🛠️ Local Development
 
 ```bash
+# Clone the repo
+git clone https://github.com/Yang-syy/taobao-smart-shopper.git
+cd taobao-smart-shopper
+
+# Install dependencies
 pip install -r requirements.txt
 playwright install chromium
+
+# Run the app
+python app.py
 ```
 
-### 2. Set up Telegram Bot
-
-1. Message @BotFather on Telegram
-2. Create a new bot and get your token
-3. Add token to `config.py`
-
-### 3. Run the Bot
-
-```bash
-python bot.py
-```
-
-### 4. Search Products
-
-Send a message to your Telegram bot:
-```
-帮我找 iPhone 15 手机壳
-```
-
-## How It Works
-
-1. User sends product query via Telegram
-2. Bot searches Taobao using Playwright
-3. Products are ranked by value score:
-   - `score = (sales * 0.4 + reviews * 0.3) / price`
-4. Top 3 recommendations are returned
-
-## Project Structure
+## 📁 Project Structure
 
 ```
 taobao-smart-shopper/
-├── bot.py          # Telegram bot handler
-├── search.py       # Taobao search logic
-├── config.py       # Configuration
-├── requirements.txt
-└── README.md
+├── app.py              # Flask web application
+├── search.py           # Taobao search + analysis logic
+├── bot.py              # Telegram bot (optional)
+├── telegram.py         # Telegram bot implementation
+├── config.py           # Configuration
+├── requirements.txt    # Python dependencies
+├── templates/
+│   └── index.html      # Web interface HTML
+├── static/
+│   ├── style.css       # Styles
+│   └── script.js       # Frontend JavaScript
+└── .devcontainer/
+    ├── devcontainer.json  # Codespaces config
+    └── setup.sh           # Setup script
 ```
 
-## Configuration
+## ⚙️ Tech Stack
 
-Edit `config.py`:
-```python
-TELEGRAM_TOKEN = "your-telegram-bot-token"
-```
+- **Backend**: Python + Flask
+- **Browser Automation**: Playwright
+- **Frontend**: HTML/CSS/JavaScript
+- **Deployment**: GitHub Codespaces
 
-## Tech Stack
+## ⚠️ Note
 
-- Python 3
-- Playwright (browser automation)
-- python-telegram-bot
+This is an educational project demonstrating AI-powered product research. Please use responsibly and respect Taobao's terms of service.
+
+## 📄 License
+
+MIT

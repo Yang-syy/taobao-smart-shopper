@@ -1,0 +1,23 @@
+{
+    "name": "Taobao Smart Shopper",
+    "image": "mcr.microsoft.com/devcontainers/python:3.11",
+    "features": {
+        "ghcr.io/devcontainers/features/node:1": {}
+    },
+    "forwardPorts": [5000],
+    "portsAttributes": {
+        "5000": {
+            "label": "Web App",
+            "onAutoForward": "openPreview"
+        }
+    },
+    "postCreateCommand": "bash .devcontainer/setup.sh",
+    "customizations": {
+        "codespaces": {
+            "openFiles": [
+                "README.md",
+                "app.py"
+            ]
+        }
+    }
+}
